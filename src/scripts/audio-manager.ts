@@ -5,33 +5,48 @@
  */
 
 let audioEl: HTMLAudioElement | null = null;
-let playingId: string | null = null;
+let loadedId: string | null = null;
+let suppressPauseEvent = false;
 
 function getAudio(): HTMLAudioElement {
 	if (!audioEl) {
 		audioEl = new Audio();
 		audioEl.addEventListener('ended', () => setPlaying(null));
 		audioEl.addEventListener('pause', () => {
-			if (audioEl && audioEl.currentTime !== 0 && !audioEl.ended) return;
+			if (suppressPauseEvent) {
+				suppressPauseEvent = false;
+				return;
+			}
+			setPlaying(null);
 		});
 	}
 	return audioEl;
 }
 
 function setPlaying(id: string | null) {
-	playingId = id;
 	window.dispatchEvent(new CustomEvent('ffse:playstate', { detail: { id } }));
 }
 
 export function playSound(id: string, src: string) {
 	const audio = getAudio();
 
-	if (playingId === id && !audio.paused) {
+	if (loadedId === id && !audio.paused) {
+		suppressPauseEvent = true;
 		audio.pause();
 		setPlaying(null);
 		return;
 	}
 
+	if (loadedId === id && audio.paused && !audio.ended) {
+		audio.play().catch(() => {
+			/* autoplay/decoding failures are non-fatal — button simply won't animate */
+		});
+		setPlaying(id);
+		return;
+	}
+
+	suppressPauseEvent = true;
+	loadedId = id;
 	audio.src = src;
 	audio.currentTime = 0;
 	audio.play().catch(() => {
@@ -41,7 +56,10 @@ export function playSound(id: string, src: string) {
 }
 
 export function stopSound() {
-	if (audioEl) audioEl.pause();
+	if (audioEl && !audioEl.paused) {
+		suppressPauseEvent = true;
+		audioEl.pause();
+	}
 	setPlaying(null);
 }
 

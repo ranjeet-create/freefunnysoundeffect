@@ -142,6 +142,21 @@
 		background-color: var(--color-canvas-soft);
 	}
 
+	.icon-button-circular .icon-added {
+		display: none;
+	}
+	[data-action='add-to-board'][data-added='true'] {
+		background-color: var(--color-success);
+		border-color: transparent;
+		color: var(--color-on-primary);
+	}
+	.icon-button-circular[data-added='true'] .icon-add {
+		display: none;
+	}
+	.icon-button-circular[data-added='true'] .icon-added {
+		display: inline-flex;
+	}
+
 	.play-button .icon-pause,
 	.play-button .icon-pause-label {
 		display: none;

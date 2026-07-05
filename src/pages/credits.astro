@@ -1,74 +1,36 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Badge from '../components/Badge.astro';
 
-const licensesPath = path.resolve(process.cwd(), 'assets/sounds/LICENSES.txt');
-const raw = fs.readFileSync(licensesPath, 'utf-8');
-
-interface SourcedEntry {
-	catalogId: string;
-	sourceTitle?: string;
-	sourceUrl: string;
-	uploader?: string;
-	license?: string;
-	downloaded?: string;
-}
-
-interface SkippedEntry {
-	catalogId: string;
-	reason: string;
-}
-
-const blocks = raw
-	.split(/\n\s*\n/)
-	.map((block) => block.trim())
-	.filter(Boolean);
-
-const sourced: SourcedEntry[] = [];
-const skipped: SkippedEntry[] = [];
-
-for (const block of blocks) {
-	if (!block.startsWith('Catalog id:')) continue;
-	const lines = block.split('\n').map((line) => line.trim());
-	const get = (prefix: string) => {
-		const line = lines.find((l) => l.startsWith(prefix));
-		return line ? line.slice(prefix.length).trim() : undefined;
-	};
-	const catalogId = get('Catalog id:') ?? '';
-	const sourceUrl = get('Source URL:');
-	if (sourceUrl) {
-		sourced.push({
-			catalogId,
-			sourceTitle: get('Source title:'),
-			sourceUrl,
-			uploader: get('Uploader:'),
-			license: get('License:'),
-			downloaded: get('Downloaded:'),
-		});
-	} else {
-		const reason = lines
-			.filter((l) => !l.startsWith('Catalog id:'))
-			.join(' ')
-			.replace(/^Reason:\s*/, '');
-		skipped.push({ catalogId, reason });
-	}
-}
+// Attribution strings follow a fixed shape (see scripts/generate-placeholder-sounds.mjs
+// and the sourcing notes in the repo): `"{sourceTitle}" by {uploader} ({sourceUrl}), {LICENSE}, downloaded {date}`.
+const ATTRIBUTION_PATTERN = /^"(.+)" by (.+?) \((https?:\/\/[^)]+)\),\s*([^,]+),\s*downloaded\s*(.+)$/;
 
 const soundsCollection = await getCollection('sounds');
-const soundsById = new Map(soundsCollection.map((s) => [s.id, s.data]));
 
-const sourcedRows = sourced.map((entry) => ({
-	...entry,
-	title: soundsById.get(entry.catalogId)?.title ?? entry.catalogId,
-}));
+const sourcedRows = soundsCollection
+	.filter((s) => s.data.license === 'cc0' && s.data.attribution)
+	.map((s) => {
+		const match = s.data.attribution!.match(ATTRIBUTION_PATTERN);
+		return {
+			catalogId: s.id,
+			title: s.data.title,
+			sourceTitle: match?.[1],
+			uploader: match?.[2],
+			sourceUrl: match?.[3],
+			license: match?.[4] ?? 'CC0',
+			downloaded: match?.[5],
+		};
+	});
 
-const skippedRows = skipped.map((entry) => ({
-	...entry,
-	title: soundsById.get(entry.catalogId)?.title ?? entry.catalogId,
-}));
+const skippedRows = soundsCollection
+	.filter((s) => s.data.synthesizedReason)
+	.map((s) => ({
+		catalogId: s.id,
+		title: s.data.title,
+		reason: s.data.synthesizedReason!,
+	}));
 ---
 
 <Layout
@@ -84,7 +46,8 @@ const skippedRows = skipped.map((entry) => ({
 				filtered strictly to <Badge outline>CC0 / Public Domain</Badge> uploads — verified directly on
 				each sound's page before it was added here. A few sounds are synthesized directly in your
 				browser instead of sourced from anywhere; those are called out separately below. This page is
-				generated from <code class="font-mono text-caption-mono">assets/sounds/LICENSES.txt</code>.
+				generated from each sound's own catalog entry, so it can never drift from what the site
+				actually says elsewhere about a sound's license.
 			</p>
 		</div>
 
@@ -109,11 +72,15 @@ const skippedRows = skipped.map((entry) => ({
 										<a href={`/sound/${row.catalogId}/`} class="link-inline">{row.title}</a>
 									</td>
 									<td class="text-body-sm py-2 px-3">
-										<a href={row.sourceUrl} class="link-inline" target="_blank" rel="noopener noreferrer">
-											{row.sourceTitle ?? row.sourceUrl}
-										</a>
+										{row.sourceUrl ? (
+											<a href={row.sourceUrl} class="link-inline" target="_blank" rel="noopener noreferrer">
+												{row.sourceTitle ?? row.sourceUrl}
+											</a>
+										) : (
+											row.sourceTitle
+										)}
 									</td>
-									<td class="text-body-sm py-2 px-3"><Badge outline>{row.license ?? 'CC0'}</Badge></td>
+									<td class="text-body-sm py-2 px-3"><Badge outline>{row.license}</Badge></td>
 									<td class="text-body-sm text-body py-2 px-3">{row.uploader}</td>
 									<td class="text-body-sm text-body py-2 px-3">{row.downloaded}</td>
 								</tr>

@@ -79,7 +79,10 @@ export function getSharedIdsFromUrl(): string[] {
 	const params = new URLSearchParams(window.location.search);
 	const shared = params.get('s');
 	if (!shared) return [];
-	return shared.split(',').filter(Boolean);
+	return shared
+		.split(',')
+		.map((id) => id.trim())
+		.filter(Boolean);
 }
 
 export function getShareUrl(ids: string[]): string {

@@ -52,8 +52,11 @@ const durationLabel = `${durationSeconds.toFixed(1)}s`;
 		<PlayButton size="sm" />
 		<a href={audioUrl} download class="btn btn-secondary btn-sm">Download</a>
 		<button type="button" data-action="add-to-board" class="icon-button-circular" aria-label="Add to my board">
-			<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+			<svg class="icon-add" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
 				<path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+			</svg>
+			<svg class="icon-added" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+				<path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 			</svg>
 		</button>
 	</div>

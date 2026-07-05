@@ -25,6 +25,7 @@ const sounds = defineCollection({
 		audioUrl: z.string(),
 		license: z.enum(['placeholder', 'cc0', 'original', 'royalty-free']),
 		attribution: z.string().optional(),
+		synthesizedReason: z.string().optional(),
 		dateAdded: z.coerce.date(),
 		featured: z.boolean().default(false),
 		isPlaceholder: z.boolean().default(false),

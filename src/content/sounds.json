@@ -96,6 +96,7 @@
 		"fileSizeBytes": 70604,
 		"audioUrl": "/sounds/meme-bruh.wav",
 		"license": "placeholder",
+		"synthesizedReason": "Name is inherently tied to a specific viral meme/clip origin; a generic CC0 substitute would risk misleading association with that specific meme identity.",
 		"dateAdded": "2026-07-04",
 		"featured": false,
 		"isPlaceholder": true
@@ -116,6 +117,7 @@
 		"fileSizeBytes": 88244,
 		"audioUrl": "/sounds/meme-vine-boom.wav",
 		"license": "placeholder",
+		"synthesizedReason": "Same as above — \"Vine Boom\" specifically references a known meme sound; sourcing a generic replacement under this name would be misleading even if the audio itself were unrelated and CC0.",
 		"dateAdded": "2026-07-04",
 		"featured": false,
 		"isPlaceholder": true

@@ -15,6 +15,13 @@ function isSharedMode(): boolean {
 	return getSharedIdsFromUrl().length > 0;
 }
 
+function getKnownIds(): Set<string> {
+	if (!grid) return new Set();
+	return new Set(
+		Array.from(grid.querySelectorAll<HTMLElement>('[data-board-item]')).map((item) => item.dataset.soundId!),
+	);
+}
+
 function render() {
 	const shared = isSharedMode();
 	const ids = shared ? getSharedIdsFromUrl() : getBoard().order;
@@ -60,7 +67,8 @@ document.addEventListener('click', (event) => {
 	}
 
 	if (target.closest('[data-action="add-all-to-board"]')) {
-		addManyToBoard(getSharedIdsFromUrl());
+		const knownIds = getKnownIds();
+		addManyToBoard(getSharedIdsFromUrl().filter((id) => knownIds.has(id)));
 		window.location.href = '/board/';
 		return;
 	}
