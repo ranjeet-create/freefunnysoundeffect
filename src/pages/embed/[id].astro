@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import EmbedLayout from '../../layouts/EmbedLayout.astro';
+import PlayButton from '../../components/PlayButton.astro';
+
+export async function getStaticPaths() {
+	const sounds = await getCollection('sounds');
+	return sounds.map((sound) => ({
+		params: { id: sound.id },
+		props: { sound },
+	}));
+}
+
+const { sound } = Astro.props;
+const site = Astro.site?.origin ?? 'https://freefunnysoundeffect.com';
+---
+
+<EmbedLayout title={`${sound.data.title} — freefunnysoundeffect.com`}>
+	<div
+		class="flex items-center gap-3 p-3"
+		data-sound-id={sound.id}
+		data-title={sound.data.title}
+		data-audio-src={sound.data.audioUrl}
+	>
+		<PlayButton size="sm" />
+		<div class="flex flex-col min-w-0">
+			<span class="text-body-sm-strong text-ink truncate">{sound.data.title}</span>
+			<a
+				href={`${site}/sound/${sound.id}/`}
+				target="_blank"
+				rel="noopener"
+				class="text-caption text-mute hover:text-link truncate"
+			>
+				freefunnysoundeffect.com
+			</a>
+		</div>
+	</div>
+</EmbedLayout>

@@ -1,0 +1,66 @@
+---
+import Badge from './Badge.astro';
+import PlayButton from './PlayButton.astro';
+
+interface Props {
+	id: string;
+	title: string;
+	categoryId: string;
+	categoryTitle: string;
+	tags: string[];
+	durationSeconds: number;
+	audioUrl: string;
+	isPlaceholder?: boolean;
+}
+
+const {
+	id,
+	title,
+	categoryId,
+	categoryTitle,
+	tags,
+	durationSeconds,
+	audioUrl,
+	isPlaceholder = false,
+} = Astro.props;
+
+const durationLabel = `${durationSeconds.toFixed(1)}s`;
+---
+
+<article
+	class="sound-card bg-canvas rounded-md p-4 flex flex-col gap-3"
+	data-sound-id={id}
+	data-title={title}
+	data-category={categoryId}
+	data-tags={tags.join(',')}
+	data-duration={durationSeconds}
+	data-audio-src={audioUrl}
+>
+	<div class="flex items-start justify-between gap-2">
+		<div class="flex flex-col gap-1 min-w-0">
+			<a href={`/sound/${id}/`} class="text-body-md-strong text-ink truncate hover:text-link">{title}</a>
+			<a href={`/category/${categoryId}/`} class="badge w-fit">{categoryTitle}</a>
+		</div>
+		<span class="font-mono text-caption-mono text-mute shrink-0">{durationLabel}</span>
+	</div>
+
+	{isPlaceholder && (
+		<Badge outline class="w-fit text-warning-deep">Placeholder audio</Badge>
+	)}
+
+	<div class="flex items-center gap-2 mt-1">
+		<PlayButton size="sm" />
+		<a href={audioUrl} download class="btn btn-secondary btn-sm">Download</a>
+		<button type="button" data-action="add-to-board" class="icon-button-circular" aria-label="Add to my board">
+			<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+				<path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+			</svg>
+		</button>
+	</div>
+</article>
+
+<style>
+	.sound-card {
+		box-shadow: var(--shadow-elevation-3);
+	}
+</style>

@@ -1,0 +1,30 @@
+---
+interface Row {
+	label: string;
+	value: string;
+}
+
+interface Props {
+	rows: Row[];
+}
+
+const { rows } = Astro.props;
+---
+
+<table class="w-full text-left border-collapse rounded-md overflow-hidden" style={`box-shadow: var(--shadow-elevation-1);`}>
+	<tbody>
+		{
+			rows.map((row) => (
+				<tr class="border-b border-hairline last:border-0">
+					<th
+						scope="row"
+						class="font-mono text-caption-mono uppercase tracking-wide text-body font-normal py-2 px-3 bg-canvas-soft w-40 align-top"
+					>
+						{row.label}
+					</th>
+					<td class="text-body-sm text-ink py-2 px-3">{row.value}</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>

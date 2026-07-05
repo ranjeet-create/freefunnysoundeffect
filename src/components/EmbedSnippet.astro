@@ -1,0 +1,19 @@
+---
+interface Props {
+	id: string;
+}
+
+const { id } = Astro.props;
+const site = Astro.site?.origin ?? 'https://freefunnysoundeffect.com';
+const snippet = `<iframe src="${site}/embed/${id}/" width="240" height="88" style="border:0;" loading="lazy" title="Play sound on freefunnysoundeffect.com"></iframe>`;
+---
+
+<div class="bg-primary text-on-primary rounded-md p-6">
+	<div class="flex items-center justify-between gap-2 mb-3">
+		<span class="font-mono text-caption-mono text-mute">Embed this sound</span>
+		<button type="button" data-action="copy-embed" data-embed-code={snippet} class="btn btn-secondary btn-sm">
+			Copy
+		</button>
+	</div>
+	<pre class="font-mono text-code whitespace-pre-wrap break-all m-0">{snippet}</pre>
+</div>

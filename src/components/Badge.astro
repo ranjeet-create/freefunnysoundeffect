@@ -1,0 +1,13 @@
+---
+interface Props {
+	outline?: boolean;
+	class?: string;
+}
+
+const { outline = false, class: className = '' } = Astro.props;
+const classes = ['badge', outline && 'badge-outline', className].filter(Boolean).join(' ');
+---
+
+<span class={classes}>
+	<slot />
+</span>

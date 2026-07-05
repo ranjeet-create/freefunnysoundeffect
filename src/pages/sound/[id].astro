@@ -1,0 +1,107 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Badge from '../../components/Badge.astro';
+import PlayButton from '../../components/PlayButton.astro';
+import SoundMetaTable from '../../components/SoundMetaTable.astro';
+import EmbedSnippet from '../../components/EmbedSnippet.astro';
+import SoundCard from '../../components/SoundCard.astro';
+
+export async function getStaticPaths() {
+	const sounds = await getCollection('sounds');
+	return sounds.map((sound) => ({
+		params: { id: sound.id },
+		props: { sound },
+	}));
+}
+
+const { sound } = Astro.props;
+const category = await getEntry(sound.data.category);
+
+const licenseLabel: Record<string, string> = {
+	placeholder: 'Placeholder (not for production use)',
+	cc0: 'CC0 / Public Domain',
+	original: 'Original — self-produced',
+	'royalty-free': 'Royalty-Free',
+};
+
+const rows = [
+	{ label: 'Duration', value: `${sound.data.durationSeconds.toFixed(1)}s` },
+	{ label: 'Format', value: sound.data.format.toUpperCase() },
+	{ label: 'File size', value: `${(sound.data.fileSizeBytes / 1024).toFixed(1)} KB` },
+	{ label: 'License', value: licenseLabel[sound.data.license] },
+	...(sound.data.attribution ? [{ label: 'Attribution', value: sound.data.attribution }] : []),
+	{ label: 'Added', value: sound.data.dateAdded.toISOString().slice(0, 10) },
+];
+
+const allSounds = await getCollection('sounds');
+const related = allSounds
+	.filter((s) => s.data.category.id === sound.data.category.id && s.id !== sound.id)
+	.slice(0, 4);
+const relatedResolved = await Promise.all(
+	related.map(async (s) => ({ sound: s, category: await getEntry(s.data.category) })),
+);
+---
+
+<Layout title={sound.data.title} description={sound.data.description}>
+	<div class="mx-auto max-w-[900px] px-6 py-12 flex flex-col gap-8">
+		<nav class="text-body-sm text-body" aria-label="Breadcrumb">
+			<a href="/" class="link-inline text-body-sm">Home</a> /
+			<a href={`/category/${category!.id}/`} class="link-inline text-body-sm">{category!.data.title}</a>
+		</nav>
+
+		<div
+			data-sound-id={sound.id}
+			data-title={sound.data.title}
+			data-category={sound.data.category.id}
+			data-tags={sound.data.tags.join(',')}
+			data-duration={sound.data.durationSeconds}
+			data-audio-src={sound.data.audioUrl}
+			class="flex flex-col gap-4"
+		>
+			<div class="flex items-center gap-2 flex-wrap">
+				<Badge>{category!.data.title}</Badge>
+				{sound.data.isPlaceholder && (
+					<Badge outline class="text-warning-deep">
+						Placeholder audio
+					</Badge>
+				)}
+			</div>
+			<h1 class="text-display-md">{sound.data.title}</h1>
+			<p class="text-body-md text-body">{sound.data.description}</p>
+
+			<div class="flex items-center gap-3 flex-wrap">
+				<PlayButton size="lg" />
+				<a href={sound.data.audioUrl} download class="btn btn-secondary btn-lg">
+					Download {sound.data.format.toUpperCase()}
+				</a>
+				<button type="button" data-action="add-to-board" class="btn btn-secondary btn-lg">
+					Add to My Board
+				</button>
+			</div>
+		</div>
+
+		<SoundMetaTable rows={rows} />
+		<EmbedSnippet id={sound.id} />
+
+		{relatedResolved.length > 0 && (
+			<div class="flex flex-col gap-4">
+				<h2 class="text-display-sm">More in {category!.data.title}</h2>
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+					{relatedResolved.map(({ sound: relSound, category: relCategory }) => (
+						<SoundCard
+							id={relSound.id}
+							title={relSound.data.title}
+							categoryId={relCategory!.id}
+							categoryTitle={relCategory!.data.title}
+							tags={relSound.data.tags}
+							durationSeconds={relSound.data.durationSeconds}
+							audioUrl={relSound.data.audioUrl}
+							isPlaceholder={relSound.data.isPlaceholder}
+						/>
+					))}
+				</div>
+			</div>
+		)}
+	</div>
+</Layout>

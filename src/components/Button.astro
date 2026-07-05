@@ -1,0 +1,17 @@
+---
+interface Props {
+	variant?: 'primary' | 'secondary';
+	size?: 'lg' | 'sm';
+	href?: string;
+	type?: 'button' | 'submit';
+	class?: string;
+}
+
+const { variant = 'primary', size = 'lg', href, type = 'button', class: className = '', ...rest } = Astro.props;
+const classes = ['btn', `btn-${variant}`, `btn-${size}`, className].filter(Boolean).join(' ');
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class={classes} href={href} type={href ? undefined : type} {...rest}>
+	<slot />
+</Tag>

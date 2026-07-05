@@ -1,0 +1,56 @@
+---
+import Badge from './Badge.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-canvas text-body">
+	<div class="mx-auto max-w-[1400px] px-6 py-16 grid grid-cols-2 md:grid-cols-4 gap-8">
+		<div class="col-span-2 md:col-span-1">
+			<a href="/" class="text-display-sm text-ink">
+				free<span class="text-link">funny</span>soundeffect
+			</a>
+			<p class="text-body-sm mt-3 max-w-[220px]">
+				Funny sound effects, free forever. No login, no popups, instant download.
+			</p>
+			<Badge outline class="mt-4">CC0 licensed</Badge>
+		</div>
+
+		<div>
+			<p class="font-mono text-caption-mono uppercase tracking-wide text-mute mb-3">Explore</p>
+			<ul class="flex flex-col gap-2">
+				<li><a href="/" class="link-inline text-body-sm">Home</a></li>
+				<li><a href="/#trending" class="link-inline text-body-sm">Trending</a></li>
+				<li><a href="/search/" class="link-inline text-body-sm">Search</a></li>
+				<li><a href="/board/" class="link-inline text-body-sm">My Board</a></li>
+			</ul>
+		</div>
+
+		<div>
+			<p class="font-mono text-caption-mono uppercase tracking-wide text-mute mb-3">Categories</p>
+			<ul class="flex flex-col gap-2">
+				<li><a href="/category/cartoon/" class="link-inline text-body-sm">Cartoon</a></li>
+				<li><a href="/category/meme-reaction/" class="link-inline text-body-sm">Meme &amp; Reaction</a></li>
+				<li><a href="/category/animal/" class="link-inline text-body-sm">Animal</a></li>
+				<li><a href="/category/fail/" class="link-inline text-body-sm">Fail</a></li>
+			</ul>
+		</div>
+
+		<div>
+			<p class="font-mono text-caption-mono uppercase tracking-wide text-mute mb-3">Company</p>
+			<ul class="flex flex-col gap-2">
+				<li><a href="/how-it-works/" class="link-inline text-body-sm">How it Works</a></li>
+				<li><a href="/licensing/" class="link-inline text-body-sm">Licensing</a></li>
+				<li><a href="/credits/" class="link-inline text-body-sm">Credits</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="border-t border-hairline">
+		<div class="mx-auto max-w-[1400px] px-6 py-6">
+			<p class="text-caption text-mute">
+				&copy; {year} freefunnysoundeffect.com — All sounds are original or CC0-licensed.
+			</p>
+		</div>
+	</div>
+</footer>

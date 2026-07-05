@@ -1,0 +1,304 @@
+[
+	{
+		"id": "cartoon-boing",
+		"title": "Cartoon Boing",
+		"description": "A bouncy spring boing, perfect for comedic timing.",
+		"category": "cartoon",
+		"tags": [
+			"boing",
+			"spring",
+			"cartoon",
+			"comedy"
+		],
+		"durationSeconds": 2.252,
+		"format": "mp3",
+		"fileSizeBytes": 42144,
+		"audioUrl": "/sounds/cartoon-boing.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": true,
+		"isPlaceholder": false,
+		"attribution": "\"Cartoon Boing.wav\" by reelworldstudio (https://freesound.org/people/reelworldstudio/sounds/161122/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "cartoon-pop",
+		"title": "Cartoon Pop",
+		"description": "A quick cartoon pop, great for gag reveals.",
+		"category": "cartoon",
+		"tags": [
+			"pop",
+			"cartoon",
+			"gag"
+		],
+		"durationSeconds": 0.171,
+		"format": "mp3",
+		"fileSizeBytes": 6528,
+		"audioUrl": "/sounds/cartoon-pop.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": false,
+		"isPlaceholder": false,
+		"attribution": "\"Cartoon Pop (Clean)\" by unfa (https://freesound.org/people/unfa/sounds/245645/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "cartoon-slide-whistle",
+		"title": "Cartoon Slide Whistle",
+		"description": "A sliding whistle glide for pratfalls and punchlines.",
+		"category": "cartoon",
+		"tags": [
+			"whistle",
+			"slide",
+			"cartoon",
+			"fall"
+		],
+		"durationSeconds": 0.798,
+		"format": "mp3",
+		"fileSizeBytes": 17520,
+		"audioUrl": "/sounds/cartoon-slide-whistle.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": false,
+		"isPlaceholder": false,
+		"attribution": "\"Slide Whistle.wav\" by WalliumVA (https://freesound.org/people/WalliumVA/sounds/672965/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "meme-airhorn",
+		"title": "Meme Airhorn",
+		"description": "The iconic airhorn blast used to punctuate any moment.",
+		"category": "meme-reaction",
+		"tags": [
+			"airhorn",
+			"meme",
+			"hype"
+		],
+		"durationSeconds": 5.077,
+		"format": "mp3",
+		"fileSizeBytes": 113404,
+		"audioUrl": "/sounds/meme-airhorn.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": true,
+		"isPlaceholder": false,
+		"attribution": "\"airhorn-short.wav\" by guitarguy1985 (https://freesound.org/people/guitarguy1985/sounds/68999/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "meme-bruh",
+		"title": "Meme Bruh",
+		"description": "A short deadpan 'bruh' reaction stinger.",
+		"category": "meme-reaction",
+		"tags": [
+			"bruh",
+			"meme",
+			"reaction"
+		],
+		"durationSeconds": 0.8,
+		"format": "wav",
+		"fileSizeBytes": 70604,
+		"audioUrl": "/sounds/meme-bruh.wav",
+		"license": "placeholder",
+		"dateAdded": "2026-07-04",
+		"featured": false,
+		"isPlaceholder": true
+	},
+	{
+		"id": "meme-vine-boom",
+		"title": "Meme Vine Boom",
+		"description": "A deep bass boom hit for dramatic reveals.",
+		"category": "meme-reaction",
+		"tags": [
+			"boom",
+			"bass",
+			"meme",
+			"vine"
+		],
+		"durationSeconds": 1.0,
+		"format": "wav",
+		"fileSizeBytes": 88244,
+		"audioUrl": "/sounds/meme-vine-boom.wav",
+		"license": "placeholder",
+		"dateAdded": "2026-07-04",
+		"featured": false,
+		"isPlaceholder": true
+	},
+	{
+		"id": "animal-dog-bark",
+		"title": "Dog Bark",
+		"description": "A single sharp dog bark.",
+		"category": "animal",
+		"tags": [
+			"dog",
+			"bark",
+			"animal"
+		],
+		"durationSeconds": 1.153,
+		"format": "mp3",
+		"fileSizeBytes": 25463,
+		"audioUrl": "/sounds/animal-dog-bark.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": true,
+		"isPlaceholder": false,
+		"attribution": "\"Dog bark.wav\" by tec_studio (https://freesound.org/people/tec_studio/sounds/413544/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "animal-cat-meow",
+		"title": "Cat Meow",
+		"description": "A curious cat meow.",
+		"category": "animal",
+		"tags": [
+			"cat",
+			"meow",
+			"animal"
+		],
+		"durationSeconds": 0.572,
+		"format": "mp3",
+		"fileSizeBytes": 17013,
+		"audioUrl": "/sounds/animal-cat-meow.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": false,
+		"isPlaceholder": false,
+		"attribution": "\"Cat Meow\" by Mafon2 (https://freesound.org/people/Mafon2/sounds/436541/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "animal-duck-quack",
+		"title": "Duck Quack",
+		"description": "A comedic duck quack.",
+		"category": "animal",
+		"tags": [
+			"duck",
+			"quack",
+			"animal"
+		],
+		"durationSeconds": 3.065,
+		"format": "mp3",
+		"fileSizeBytes": 16188,
+		"audioUrl": "/sounds/animal-duck-quack.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": false,
+		"isPlaceholder": false,
+		"attribution": "\"Duck Quack - Sound Effect (HD).mp3\" by Tabby+Gus. (https://freesound.org/people/Tabby%2BGus./sounds/515408/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "sad-trombone",
+		"title": "Sad Trombone",
+		"description": "The classic descending trombone fail stinger.",
+		"category": "fail",
+		"tags": [
+			"fail",
+			"trombone",
+			"sad",
+			"meme"
+		],
+		"durationSeconds": 5.205,
+		"format": "mp3",
+		"fileSizeBytes": 120891,
+		"audioUrl": "/sounds/sad-trombone.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": true,
+		"isPlaceholder": false,
+		"attribution": "\"wah wah sad trombone.wav\" by kirbydx (https://freesound.org/people/kirbydx/sounds/175409/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "fail-buzzer",
+		"title": "Fail Buzzer",
+		"description": "A harsh game-show style wrong-answer buzzer.",
+		"category": "fail",
+		"tags": [
+			"buzzer",
+			"fail",
+			"wrong"
+		],
+		"durationSeconds": 0.494,
+		"format": "mp3",
+		"fileSizeBytes": 17122,
+		"audioUrl": "/sounds/fail-buzzer.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": false,
+		"isPlaceholder": false,
+		"attribution": "\"Wrong Buzzer\" by KevinVG207 (https://freesound.org/people/KevinVG207/sounds/331912/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "notif-ding",
+		"title": "Notification Ding",
+		"description": "A clean single-note notification ding.",
+		"category": "notification-ui",
+		"tags": [
+			"ding",
+			"notification",
+			"ui"
+		],
+		"durationSeconds": 0.696,
+		"format": "mp3",
+		"fileSizeBytes": 10632,
+		"audioUrl": "/sounds/notif-ding.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": true,
+		"isPlaceholder": false,
+		"attribution": "\"Soft-Notifications - Bell - HighDing.mp3\" by LegitCheese (https://freesound.org/people/LegitCheese/sounds/571512/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "notif-pop-up",
+		"title": "Pop-up Alert",
+		"description": "A short pop-up alert blip.",
+		"category": "notification-ui",
+		"tags": [
+			"popup",
+			"alert",
+			"ui"
+		],
+		"durationSeconds": 2.62,
+		"format": "mp3",
+		"fileSizeBytes": 62304,
+		"audioUrl": "/sounds/notif-pop-up.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": false,
+		"isPlaceholder": false,
+		"attribution": "\"SFX-Notification3, Interface, GUI\" by soundandmelodies (https://freesound.org/people/soundandmelodies/sounds/776183/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "voice-oh-no",
+		"title": "\"Oh No\" Voice Line",
+		"description": "A dramatic spoken 'oh no' one-liner.",
+		"category": "voice-line",
+		"tags": [
+			"voice",
+			"oh-no",
+			"reaction"
+		],
+		"durationSeconds": 2.351,
+		"format": "mp3",
+		"fileSizeBytes": 55519,
+		"audioUrl": "/sounds/voice-oh-no.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": false,
+		"isPlaceholder": false,
+		"attribution": "\"Female Voc txt _Oh No.wav\" by owstu (https://freesound.org/people/owstu/sounds/639860/), CC0, downloaded 2026-07-05"
+	},
+	{
+		"id": "voice-ta-da",
+		"title": "\"Ta-Da\" Fanfare",
+		"description": "A cheerful instrumental ta-da fanfare for reveals.",
+		"category": "voice-line",
+		"tags": [
+			"fanfare",
+			"ta-da",
+			"reveal"
+		],
+		"durationSeconds": 5.94,
+		"format": "mp3",
+		"fileSizeBytes": 125552,
+		"audioUrl": "/sounds/voice-ta-da.mp3",
+		"license": "cc0",
+		"dateAdded": "2026-07-05",
+		"featured": true,
+		"isPlaceholder": false,
+		"attribution": "\"TaDa!.wav\" by jimhancock (https://freesound.org/people/jimhancock/sounds/376318/), CC0, downloaded 2026-07-05"
+	}
+]

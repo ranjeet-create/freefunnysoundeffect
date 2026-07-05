@@ -1,0 +1,72 @@
+---
+import IconButton from './IconButton.astro';
+---
+
+<header class="sticky top-0 z-40 bg-canvas border-b border-hairline">
+	<div class="mx-auto max-w-[1400px] h-16 px-4 md:px-6 flex items-center justify-between gap-4">
+		<a href="/" class="text-display-sm text-ink shrink-0">
+			free<span class="text-link">funny</span>soundeffect
+		</a>
+
+		<nav class="hidden md:flex items-center gap-1" aria-label="Primary">
+			<a href="/#trending" class="nav-link">Trending</a>
+			<a href="/#categories" class="nav-link">Categories</a>
+			<a href="/board/" class="nav-link">My Board</a>
+			<a href="/how-it-works/" class="nav-link">How it Works</a>
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<IconButton href="/search/" label="Search sounds" class="hidden sm:inline-flex">
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+					<circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.5" />
+					<path d="M11 11L14.5 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+				</svg>
+			</IconButton>
+
+			<a
+				href="/board/"
+				id="nav-board-badge"
+				class="inline-flex items-center gap-1 h-7 px-2 rounded-sm bg-primary text-on-primary text-body-sm-strong"
+			>
+				My Board <span data-board-count>0</span>
+			</a>
+
+			<button
+				id="nav-hamburger"
+				class="icon-button-circular md:hidden"
+				aria-label="Open menu"
+				aria-expanded="false"
+				aria-controls="nav-mobile-panel"
+			>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+					<path
+						d="M2 4h12M2 8h12M2 12h12"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+					/>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div id="nav-mobile-panel" class="md:hidden hidden fixed inset-x-0 top-16 bottom-0 bg-canvas z-30 p-4 overflow-y-auto">
+		<nav class="flex flex-col gap-1" aria-label="Mobile">
+			<a href="/#trending" class="nav-link">Trending</a>
+			<a href="/#categories" class="nav-link">Categories</a>
+			<a href="/board/" class="nav-link">My Board</a>
+			<a href="/search/" class="nav-link">Search</a>
+			<a href="/how-it-works/" class="nav-link">How it Works</a>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const hamburger = document.getElementById('nav-hamburger');
+	const panel = document.getElementById('nav-mobile-panel');
+
+	hamburger?.addEventListener('click', () => {
+		const nowHidden = panel?.classList.toggle('hidden');
+		hamburger.setAttribute('aria-expanded', String(!nowHidden));
+	});
+</script>

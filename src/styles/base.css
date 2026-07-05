@@ -1,0 +1,29 @@
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		background-color: var(--color-canvas-soft);
+		color: var(--color-ink);
+		font-family: var(--font-display);
+		font-feature-settings: 'ss01', 'ss02';
+		-webkit-font-smoothing: antialiased;
+	}
+
+	::selection {
+		background-color: var(--color-selection-bg);
+		color: var(--color-selection-fg);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-link);
+		outline-offset: 2px;
+	}
+}

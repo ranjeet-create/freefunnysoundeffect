@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const steps = [
+	{
+		title: '1. Preview instantly',
+		body: 'Click play on any sound card. No loading screen, no waiting — the clip plays immediately in your browser.',
+	},
+	{
+		title: '2. Download with one click',
+		body: 'Hit Download on any sound page to save the file directly. No account, no email address, no forced sign-up.',
+	},
+	{
+		title: '3. Build your own board',
+		body: 'Click the + button on any sound to add it to My Board. Then click a sound’s "Assign hotkey" label and press a key — from then on, that key plays the sound instantly anywhere on the Board page.',
+	},
+	{
+		title: '4. Share your board',
+		body: 'Click "Share my board" to get a link. Anyone who opens it sees your board and can add it to their own with one click — nothing is copied automatically.',
+	},
+	{
+		title: '5. Embed anywhere',
+		body: 'Every sound page has a ready-to-paste embed snippet, so you can drop a working sound button into your own blog, forum post, or site.',
+	},
+];
+---
+
+<Layout
+	title="How it Works"
+	description="How freefunnysoundeffect.com works: instant preview, one-click download, no login, personal soundboards with hotkeys, and embeddable sound buttons."
+>
+	<div class="mx-auto max-w-[720px] px-6 py-16 flex flex-col gap-10">
+		<div class="flex flex-col gap-3">
+			<h1 class="text-display-lg">How it works</h1>
+			<p class="text-body-lg text-body">
+				No login. No popups. No copyright landmines. Just sound effects you can preview, download,
+				and build a board out of.
+			</p>
+		</div>
+
+		<div class="flex flex-col gap-8">
+			{
+				steps.map((step) => (
+					<div class="flex flex-col gap-2">
+						<h2 class="text-display-sm">{step.title}</h2>
+						<p class="text-body-md text-body">{step.body}</p>
+					</div>
+				))
+			}
+		</div>
+
+		<div class="flex gap-3 flex-wrap">
+			<a href="/#trending" class="btn btn-primary btn-lg">Browse Sounds</a>
+			<a href="/licensing/" class="btn btn-secondary btn-lg">Licensing details</a>
+		</div>
+	</div>
+</Layout>

@@ -1,11 +1,63 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { getCollection, getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import HeroBand from '../components/HeroBand.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import CategoryTile from '../components/CategoryTile.astro';
+import SoundGrid from '../components/SoundGrid.astro';
+import SoundCard from '../components/SoundCard.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const allSounds = await getCollection('sounds');
+const featuredSounds = allSounds.filter((s) => s.data.featured);
+const featuredResolved = await Promise.all(
+	featuredSounds.map(async (sound) => ({ sound, category: await getEntry(sound.data.category) })),
+);
+
+const categories = await getCollection('categories');
+const categoryCounts = new Map<string, number>();
+for (const sound of allSounds) {
+	categoryCounts.set(sound.data.category.id, (categoryCounts.get(sound.data.category.id) ?? 0) + 1);
+}
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Home">
+	<HeroBand />
+
+	<section id="trending" class="mx-auto max-w-[1400px] px-6 py-16 flex flex-col gap-6">
+		<h2 class="text-display-lg">Trending sounds</h2>
+		<SoundGrid>
+			{
+				featuredResolved.map(({ sound, category }) => (
+					<SoundCard
+						id={sound.id}
+						title={sound.data.title}
+						categoryId={category!.id}
+						categoryTitle={category!.data.title}
+						tags={sound.data.tags}
+						durationSeconds={sound.data.durationSeconds}
+						audioUrl={sound.data.audioUrl}
+						isPlaceholder={sound.data.isPlaceholder}
+					/>
+				))
+			}
+		</SoundGrid>
+	</section>
+
+	<FeatureGrid />
+
+	<section id="categories" class="mx-auto max-w-[1400px] px-6 py-16 flex flex-col gap-6">
+		<h2 class="text-display-lg">Browse by category</h2>
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+			{
+				categories.map((category) => (
+					<CategoryTile
+						id={category.id}
+						title={category.data.title}
+						description={category.data.description}
+						count={categoryCounts.get(category.id) ?? 0}
+					/>
+				))
+			}
+		</div>
+	</section>
 </Layout>

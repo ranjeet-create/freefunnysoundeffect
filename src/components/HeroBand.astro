@@ -1,0 +1,20 @@
+---
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+---
+
+<section class="relative overflow-hidden bg-canvas">
+	<div class="absolute inset-0 bg-mesh-gradient opacity-70 pointer-events-none" aria-hidden="true"></div>
+	<div class="relative mx-auto max-w-[1400px] px-6 py-24 md:py-36 flex flex-col items-start gap-6">
+		<Badge outline class="font-mono uppercase tracking-wide">Free · No login · Instant download</Badge>
+		<h1 class="text-display-xl max-w-2xl">Download funny sound effects. Free. Forever.</h1>
+		<p class="text-body-lg text-body max-w-xl">
+			Preview instantly, download with one click, and build your own soundboard — no account, no
+			popups, fully CC0-licensed.
+		</p>
+		<div class="flex flex-wrap gap-3">
+			<Button href="/#trending" variant="primary" size="lg">Browse All Sounds</Button>
+			<Button href="/how-it-works/" variant="secondary" size="lg">How it Works</Button>
+		</div>
+	</div>
+</section>

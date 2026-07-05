@@ -1,0 +1,32 @@
+---
+const features = [
+	{
+		title: 'No login required',
+		body: 'Preview, download, and build a soundboard without ever creating an account.',
+	},
+	{
+		title: 'Fully CC0-licensed',
+		body: 'Every sound is original or public-domain — no copyright risk, no takedown surprises.',
+	},
+	{
+		title: 'Your own soundboard',
+		body: 'Save favorites, assign keyboard hotkeys, and share your board with a link.',
+	},
+];
+---
+
+<section class="bg-canvas px-6 py-24">
+	<div class="mx-auto max-w-[1400px] flex flex-col gap-10">
+		<h2 class="text-display-lg max-w-xl">Built to be better than the usual meme soundboard.</h2>
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+			{
+				features.map((feature) => (
+					<div class="bg-canvas rounded-md p-6" style="box-shadow: var(--shadow-elevation-3);">
+						<h3 class="text-display-sm mb-2">{feature.title}</h3>
+						<p class="text-body-md text-body">{feature.body}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

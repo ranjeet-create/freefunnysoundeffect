@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SoundGrid from '../../components/SoundGrid.astro';
+import SoundCard from '../../components/SoundCard.astro';
+
+export async function getStaticPaths() {
+	const categories = await getCollection('categories');
+	return categories.map((category) => ({
+		params: { id: category.id },
+		props: { category },
+	}));
+}
+
+const { category } = Astro.props;
+const allSounds = await getCollection('sounds');
+const sounds = allSounds.filter((sound) => sound.data.category.id === category.id);
+---
+
+<Layout title={category.data.title} description={category.data.description}>
+	<div class="mx-auto max-w-[1400px] px-6 py-12 flex flex-col gap-6">
+		<nav class="text-body-sm text-body" aria-label="Breadcrumb">
+			<a href="/" class="link-inline text-body-sm">Home</a> / {category.data.title}
+		</nav>
+		<h1 class="text-display-lg">{category.data.title}</h1>
+		<p class="text-body-lg text-body max-w-xl">{category.data.description}</p>
+
+		{sounds.length === 0 ? (
+			<p class="text-body-md text-body">No sounds in this category yet.</p>
+		) : (
+			<SoundGrid>
+				{
+					sounds.map((sound) => (
+						<SoundCard
+							id={sound.id}
+							title={sound.data.title}
+							categoryId={category.id}
+							categoryTitle={category.data.title}
+							tags={sound.data.tags}
+							durationSeconds={sound.data.durationSeconds}
+							audioUrl={sound.data.audioUrl}
+							isPlaceholder={sound.data.isPlaceholder}
+						/>
+					))
+				}
+			</SoundGrid>
+		)}
+	</div>
+</Layout>

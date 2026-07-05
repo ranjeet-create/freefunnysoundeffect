@@ -1,0 +1,19 @@
+---
+interface Props {
+	id: string;
+	title: string;
+	description: string;
+	count: number;
+}
+
+const { id, title, description, count } = Astro.props;
+---
+
+<a
+	href={`/category/${id}/`}
+	class="bg-canvas-soft rounded-md p-6 flex flex-col gap-2 hover:bg-canvas-soft-2 transition-colors"
+>
+	<h3 class="text-display-sm text-ink">{title}</h3>
+	<p class="text-body-sm text-body">{description}</p>
+	<span class="font-mono text-caption-mono text-mute mt-2">{count} sound{count === 1 ? '' : 's'}</span>
+</a>

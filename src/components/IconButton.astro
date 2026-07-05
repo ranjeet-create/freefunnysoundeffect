@@ -1,0 +1,15 @@
+---
+interface Props {
+	href?: string;
+	label: string;
+	class?: string;
+}
+
+const { href, label, class: className = '', ...rest } = Astro.props;
+const classes = ['icon-button-circular', className].filter(Boolean).join(' ');
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class={classes} href={href} aria-label={label} type={href ? undefined : 'button'} {...rest}>
+	<slot />
+</Tag>

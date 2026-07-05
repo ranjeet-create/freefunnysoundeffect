@@ -1,0 +1,43 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import SearchBar from '../components/SearchBar.astro';
+import CategoryChipRow from '../components/CategoryChipRow.astro';
+import SoundCard from '../components/SoundCard.astro';
+
+const allSounds = await getCollection('sounds');
+const resolved = await Promise.all(
+	allSounds.map(async (sound) => ({ sound, category: await getEntry(sound.data.category) })),
+);
+---
+
+<Layout title="Search" description="Search the full funny sound effect library by name, tag, or category.">
+	<div class="mx-auto max-w-[1400px] px-6 py-12 flex flex-col gap-6">
+		<h1 class="text-display-lg">Search sounds</h1>
+		<SearchBar />
+		<CategoryChipRow />
+
+		<p data-search-empty hidden class="text-body-md text-mute">No sounds match your search.</p>
+
+		<div data-search-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+			{
+				resolved.map(({ sound, category }) => (
+					<SoundCard
+						id={sound.id}
+						title={sound.data.title}
+						categoryId={category!.id}
+						categoryTitle={category!.data.title}
+						tags={sound.data.tags}
+						durationSeconds={sound.data.durationSeconds}
+						audioUrl={sound.data.audioUrl}
+						isPlaceholder={sound.data.isPlaceholder}
+					/>
+				))
+			}
+		</div>
+	</div>
+
+	<script>
+		import '../scripts/search';
+	</script>
+</Layout>

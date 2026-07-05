@@ -1,0 +1,32 @@
+[
+	{
+		"id": "cartoon",
+		"title": "Cartoon",
+		"description": "Boings, pops, and slapstick effects straight out of a cartoon."
+	},
+	{
+		"id": "meme-reaction",
+		"title": "Meme & Reaction",
+		"description": "The stingers and reaction hits everyone recognizes."
+	},
+	{
+		"id": "animal",
+		"title": "Animal",
+		"description": "Animal calls, barks, and creature noises."
+	},
+	{
+		"id": "fail",
+		"title": "Fail",
+		"description": "Sad trombones, buzzers, and comedic fail stingers."
+	},
+	{
+		"id": "notification-ui",
+		"title": "Notification & UI",
+		"description": "Dings, pings, and alert tones for apps and streams."
+	},
+	{
+		"id": "voice-line",
+		"title": "Voice Line",
+		"description": "Short spoken one-liners and vocal stingers."
+	}
+]

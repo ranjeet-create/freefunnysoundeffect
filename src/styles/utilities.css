@@ -1,0 +1,10 @@
+/* The brand mesh gradient — atmospheric hero backdrop only, per DESIGN.md. Never miniaturize. */
+@utility bg-mesh-gradient {
+	background-image:
+		radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--color-gradient-develop-start) 55%, transparent) 0%, transparent 45%),
+		radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--color-cyan) 50%, transparent) 0%, transparent 45%),
+		radial-gradient(circle at 75% 60%, color-mix(in srgb, var(--color-gradient-preview-start) 55%, transparent) 0%, transparent 50%),
+		radial-gradient(circle at 30% 70%, color-mix(in srgb, var(--color-highlight-pink) 45%, transparent) 0%, transparent 50%),
+		radial-gradient(circle at 60% 90%, color-mix(in srgb, var(--color-gradient-ship-end) 45%, transparent) 0%, transparent 50%);
+	filter: blur(64px);
+}

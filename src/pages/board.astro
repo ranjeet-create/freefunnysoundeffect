@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import SoundCard from '../components/SoundCard.astro';
+import BoardEmptyState from '../components/BoardEmptyState.astro';
+import ShareLinkBox from '../components/ShareLinkBox.astro';
+
+const allSounds = await getCollection('sounds');
+const resolved = await Promise.all(
+	allSounds.map(async (sound) => ({ sound, category: await getEntry(sound.data.category) })),
+);
+---
+
+<Layout
+	title="My Board"
+	description="Your personal soundboard — save favorites, assign keyboard hotkeys, and share it with friends."
+>
+	<div class="mx-auto max-w-[1400px] px-6 py-12 flex flex-col gap-6">
+		<div class="flex items-center justify-between gap-4 flex-wrap">
+			<div>
+				<h1 class="text-display-lg">My Board</h1>
+				<p class="text-body-md text-body mt-1">
+					Click a sound's hotkey label to assign a key, then press it anywhere on this page to
+					play it instantly.
+				</p>
+			</div>
+			<div class="flex flex-col gap-2 items-end">
+				<button type="button" data-action="share-board" class="btn btn-secondary btn-sm">Share my board</button>
+				<ShareLinkBox />
+			</div>
+		</div>
+
+		<div
+			data-shared-board-banner
+			hidden
+			class="bg-canvas-soft rounded-md p-4 flex items-center justify-between gap-4 flex-wrap"
+		>
+			<p class="text-body-sm text-body">You're viewing a shared board. Add these sounds to your own?</p>
+			<button type="button" data-action="add-all-to-board" class="btn btn-primary btn-sm">
+				Add all to my board
+			</button>
+		</div>
+
+		<BoardEmptyState />
+
+		<div data-board-grid class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+			{
+				resolved.map(({ sound, category }) => (
+					<div class="flex flex-col gap-2" data-board-item data-sound-id={sound.id} hidden>
+						<SoundCard
+							id={sound.id}
+							title={sound.data.title}
+							categoryId={category!.id}
+							categoryTitle={category!.data.title}
+							tags={sound.data.tags}
+							durationSeconds={sound.data.durationSeconds}
+							audioUrl={sound.data.audioUrl}
+							isPlaceholder={sound.data.isPlaceholder}
+						/>
+						<div data-board-item-footer class="flex items-center justify-between px-1">
+							<button type="button" data-action="assign-hotkey" class="text-body-sm link-inline">
+								<span data-hotkey-label>Assign hotkey</span>
+							</button>
+							<button type="button" data-action="remove-from-board" class="text-body-sm text-error">
+								Remove
+							</button>
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<script>
+		import '../scripts/hotkeys';
+		import '../scripts/board-page';
+	</script>
+</Layout>

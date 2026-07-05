@@ -1,0 +1,167 @@
+/* Small, atomic, genuinely-repeated primitives. Structural sections (hero, cards, bands) are
+   Astro components composed from utilities directly, not CSS classes — see the plan notes. */
+@layer components {
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: --spacing(2);
+		font-family: var(--font-display);
+		border-radius: var(--radius-pill);
+		white-space: nowrap;
+		transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.btn-primary {
+		background-color: var(--color-primary);
+		color: var(--color-on-primary);
+	}
+	.btn-primary:hover {
+		background-color: color-mix(in srgb, var(--color-primary) 85%, white);
+	}
+
+	.btn-secondary {
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		box-shadow: var(--shadow-elevation-2);
+	}
+	.btn-secondary:hover {
+		background-color: var(--color-canvas-soft);
+	}
+
+	.btn-lg {
+		font-size: var(--text-button-lg);
+		line-height: var(--text-button-lg--line-height);
+		font-weight: var(--text-button-lg--font-weight);
+		padding: --spacing(3) --spacing(6);
+	}
+
+	.btn-sm {
+		font-size: var(--text-button-md);
+		line-height: var(--text-button-md--line-height);
+		font-weight: var(--text-button-md--font-weight);
+		padding: --spacing(2) --spacing(4);
+	}
+
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		gap: --spacing(1);
+		background-color: var(--color-canvas-soft);
+		color: var(--color-body);
+		font-size: var(--text-caption);
+		line-height: var(--text-caption--line-height);
+		font-weight: var(--text-caption--font-weight);
+		border-radius: 9999px;
+		padding: --spacing(1) --spacing(2);
+	}
+
+	.badge-outline {
+		box-shadow: 0 0 0 1px var(--color-hairline) inset;
+	}
+
+	.form-input {
+		display: block;
+		width: 100%;
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		border: 1px solid var(--color-hairline);
+		border-radius: var(--radius-sm);
+		font-size: var(--text-body-sm);
+		line-height: var(--text-body-sm--line-height);
+		letter-spacing: var(--text-body-sm--letter-spacing);
+		padding: 0 --spacing(3);
+		height: 40px;
+	}
+	.form-input:focus-visible {
+		outline: 2px solid var(--color-link);
+		outline-offset: -1px;
+	}
+
+	.form-input-sm {
+		height: 32px;
+	}
+
+	.form-input-lg {
+		height: 48px;
+		font-size: var(--text-body-md);
+		line-height: var(--text-body-md--line-height);
+	}
+
+	.tab-ghost {
+		display: inline-flex;
+		align-items: center;
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		font-size: var(--text-body-sm);
+		line-height: var(--text-body-sm--line-height);
+		letter-spacing: var(--text-body-sm--letter-spacing);
+		border-radius: var(--radius-pill-sm);
+		padding: --spacing(2) --spacing(4);
+		box-shadow: var(--shadow-elevation-1);
+		transition: background-color 0.15s ease;
+	}
+	.tab-ghost:hover {
+		background-color: var(--color-canvas-soft);
+	}
+	.tab-ghost[aria-current='true'] {
+		background-color: var(--color-primary);
+		color: var(--color-on-primary);
+		box-shadow: none;
+	}
+
+	.nav-link {
+		display: inline-flex;
+		align-items: center;
+		color: var(--color-body);
+		font-size: var(--text-body-sm);
+		line-height: var(--text-body-sm--line-height);
+		letter-spacing: var(--text-body-sm--letter-spacing);
+		border-radius: 9999px;
+		padding: --spacing(2) --spacing(3);
+		transition: background-color 0.15s ease, color 0.15s ease;
+	}
+	.nav-link:hover {
+		background-color: var(--color-canvas-soft);
+		color: var(--color-ink);
+	}
+
+	.icon-button-circular {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		border: 1px solid var(--color-hairline);
+		border-radius: 9999px;
+		transition: background-color 0.15s ease;
+	}
+	.icon-button-circular:hover {
+		background-color: var(--color-canvas-soft);
+	}
+
+	.play-button .icon-pause,
+	.play-button .icon-pause-label {
+		display: none;
+	}
+	.play-button[data-playing='true'] .icon-play,
+	.play-button[data-playing='true'] .icon-play-label {
+		display: none;
+	}
+	.play-button[data-playing='true'] .icon-pause,
+	.play-button[data-playing='true'] .icon-pause-label {
+		display: inline-flex;
+	}
+
+	.link-inline {
+		color: var(--color-link);
+		font-size: var(--text-body-md);
+		line-height: var(--text-body-md--line-height);
+		text-underline-offset: 2px;
+	}
+	.link-inline:hover {
+		color: var(--color-link-deep);
+	}
+}

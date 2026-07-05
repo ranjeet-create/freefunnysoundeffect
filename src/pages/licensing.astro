@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Badge from '../components/Badge.astro';
+---
+
+<Layout
+	title="Licensing"
+	description="freefunnysoundeffect.com's licensing policy — every sound is original or CC0-licensed, no copyright risk, no takedowns."
+>
+	<div class="mx-auto max-w-[720px] px-6 py-16 flex flex-col gap-10">
+		<div class="flex flex-col gap-3">
+			<h1 class="text-display-lg">Licensing &amp; about</h1>
+			<p class="text-body-lg text-body">
+				Most meme soundboards are built on audio clipped straight out of movies, TV shows, and
+				games — which is exactly why they're full of ads and constantly at risk of takedowns.
+				We built this site to work differently.
+			</p>
+		</div>
+
+		<div class="flex flex-col gap-3">
+			<h2 class="text-display-sm">Our license policy</h2>
+			<p class="text-body-md text-body">
+				Every sound in this library is either <Badge>CC0 / Public Domain</Badge> or <Badge>Original</Badge>
+				— produced or sourced specifically so it carries no copyright risk. Nothing here is ripped
+				from a film, show, or game.
+			</p>
+			<p class="text-body-md text-body">
+				CC0 sounds require no attribution and can be used freely, including commercially. Where a
+				sound does list an attribution, it's shown directly on that sound's page.
+			</p>
+			<p class="text-body-md text-body">
+				For the full per-sound source, license, uploader, and download date, see the
+				<a href="/credits/" class="link-inline">Credits</a> page.
+			</p>
+		</div>
+
+		<div class="flex flex-col gap-3">
+			<h2 class="text-display-sm">About the placeholder audio</h2>
+			<p class="text-body-md text-body">
+				This site is in an early build phase. Sounds marked <Badge outline class="text-warning-deep">Placeholder audio</Badge>
+				are short synthesized tones used to test the catalog, player, and download flow — they are
+				not the final CC0 sound library and shouldn't be used in real projects. They'll be replaced
+				as the real library is sourced.
+			</p>
+		</div>
+
+		<div class="flex flex-col gap-3">
+			<h2 class="text-display-sm">No login, no tracking</h2>
+			<p class="text-body-md text-body">
+				Favorites, your personal board, and hotkey assignments are all stored only in your own
+				browser's local storage. We don't require an account, and nothing about your board is sent
+				to a server unless you explicitly share a link.
+			</p>
+		</div>
+
+		<div class="flex gap-3 flex-wrap">
+			<a href="/how-it-works/" class="btn btn-secondary btn-lg">How it works</a>
+			<a href="/#trending" class="btn btn-primary btn-lg">Browse Sounds</a>
+		</div>
+	</div>
+</Layout>

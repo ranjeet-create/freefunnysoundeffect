@@ -1,0 +1,158 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Badge from '../components/Badge.astro';
+
+const licensesPath = path.resolve(process.cwd(), 'assets/sounds/LICENSES.txt');
+const raw = fs.readFileSync(licensesPath, 'utf-8');
+
+interface SourcedEntry {
+	catalogId: string;
+	sourceTitle?: string;
+	sourceUrl: string;
+	uploader?: string;
+	license?: string;
+	downloaded?: string;
+}
+
+interface SkippedEntry {
+	catalogId: string;
+	reason: string;
+}
+
+const blocks = raw
+	.split(/\n\s*\n/)
+	.map((block) => block.trim())
+	.filter(Boolean);
+
+const sourced: SourcedEntry[] = [];
+const skipped: SkippedEntry[] = [];
+
+for (const block of blocks) {
+	if (!block.startsWith('Catalog id:')) continue;
+	const lines = block.split('\n').map((line) => line.trim());
+	const get = (prefix: string) => {
+		const line = lines.find((l) => l.startsWith(prefix));
+		return line ? line.slice(prefix.length).trim() : undefined;
+	};
+	const catalogId = get('Catalog id:') ?? '';
+	const sourceUrl = get('Source URL:');
+	if (sourceUrl) {
+		sourced.push({
+			catalogId,
+			sourceTitle: get('Source title:'),
+			sourceUrl,
+			uploader: get('Uploader:'),
+			license: get('License:'),
+			downloaded: get('Downloaded:'),
+		});
+	} else {
+		const reason = lines
+			.filter((l) => !l.startsWith('Catalog id:'))
+			.join(' ')
+			.replace(/^Reason:\s*/, '');
+		skipped.push({ catalogId, reason });
+	}
+}
+
+const soundsCollection = await getCollection('sounds');
+const soundsById = new Map(soundsCollection.map((s) => [s.id, s.data]));
+
+const sourcedRows = sourced.map((entry) => ({
+	...entry,
+	title: soundsById.get(entry.catalogId)?.title ?? entry.catalogId,
+}));
+
+const skippedRows = skipped.map((entry) => ({
+	...entry,
+	title: soundsById.get(entry.catalogId)?.title ?? entry.catalogId,
+}));
+---
+
+<Layout
+	title="Credits"
+	description="Full per-sound credits for freefunnysoundeffect.com — source, license, uploader, and download date for every real sound, plus which sounds are synthesized in-browser."
+>
+	<div class="mx-auto max-w-[900px] px-6 py-16 flex flex-col gap-10">
+		<div class="flex flex-col gap-3">
+			<h1 class="text-display-lg">Credits</h1>
+			<p class="text-body-lg text-body">
+				Every sourced sound on this site comes from
+				<a href="https://freesound.org" class="link-inline" target="_blank" rel="noopener noreferrer">Freesound.org</a>,
+				filtered strictly to <Badge outline>CC0 / Public Domain</Badge> uploads — verified directly on
+				each sound's page before it was added here. A few sounds are synthesized directly in your
+				browser instead of sourced from anywhere; those are called out separately below. This page is
+				generated from <code class="font-mono text-caption-mono">assets/sounds/LICENSES.txt</code>.
+			</p>
+		</div>
+
+		<div class="flex flex-col gap-4">
+			<h2 class="text-display-sm">Sourced from Freesound (CC0)</h2>
+			<div class="overflow-x-auto rounded-md" style={`box-shadow: var(--shadow-elevation-1);`}>
+				<table class="w-full text-left border-collapse min-w-[640px]">
+					<thead>
+						<tr class="border-b border-hairline bg-canvas-soft">
+							<th scope="col" class="font-mono text-caption-mono uppercase tracking-wide text-body font-normal py-2 px-3">Sound</th>
+							<th scope="col" class="font-mono text-caption-mono uppercase tracking-wide text-body font-normal py-2 px-3">Source</th>
+							<th scope="col" class="font-mono text-caption-mono uppercase tracking-wide text-body font-normal py-2 px-3">License</th>
+							<th scope="col" class="font-mono text-caption-mono uppercase tracking-wide text-body font-normal py-2 px-3">Uploader</th>
+							<th scope="col" class="font-mono text-caption-mono uppercase tracking-wide text-body font-normal py-2 px-3">Downloaded</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							sourcedRows.map((row) => (
+								<tr class="border-b border-hairline last:border-0">
+									<td class="text-body-sm text-ink py-2 px-3">
+										<a href={`/sound/${row.catalogId}/`} class="link-inline">{row.title}</a>
+									</td>
+									<td class="text-body-sm py-2 px-3">
+										<a href={row.sourceUrl} class="link-inline" target="_blank" rel="noopener noreferrer">
+											{row.sourceTitle ?? row.sourceUrl}
+										</a>
+									</td>
+									<td class="text-body-sm py-2 px-3"><Badge outline>{row.license ?? 'CC0'}</Badge></td>
+									<td class="text-body-sm text-body py-2 px-3">{row.uploader}</td>
+									<td class="text-body-sm text-body py-2 px-3">{row.downloaded}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		{
+			skippedRows.length > 0 && (
+				<div class="flex flex-col gap-4">
+					<h2 class="text-display-sm">Synthesized in-browser</h2>
+					<p class="text-body-md text-body">
+						These sounds have <span class="font-medium text-ink">no external source</span> — they're
+						short tones generated locally by this site's own audio script rather than sourced from
+						Freesound or anywhere else.
+					</p>
+					<ul class="flex flex-col gap-3">
+						{
+							skippedRows.map((row) => (
+								<li class="rounded-md border border-hairline p-4 flex flex-col gap-1" style={`box-shadow: var(--shadow-elevation-1);`}>
+									<div class="flex items-center gap-2 flex-wrap">
+										<a href={`/sound/${row.catalogId}/`} class="link-inline text-body-sm font-medium">{row.title}</a>
+										<Badge outline class="text-warning-deep">Synthesized, no external source</Badge>
+									</div>
+									<p class="text-body-sm text-body">{row.reason}</p>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			)
+		}
+
+		<div class="flex gap-3 flex-wrap">
+			<a href="/licensing/" class="btn btn-secondary btn-lg">Licensing policy</a>
+			<a href="/#trending" class="btn btn-primary btn-lg">Browse Sounds</a>
+		</div>
+	</div>
+</Layout>

@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+
+const categories = await getCollection('categories');
+---
+
+<div class="flex flex-wrap gap-2" data-category-chip-row role="group" aria-label="Filter by category">
+	<button type="button" class="tab-ghost" data-category-chip="" aria-current="true">All</button>
+	{
+		categories.map((category) => (
+			<button type="button" class="tab-ghost" data-category-chip={category.id} aria-current="false">
+				{category.data.title}
+			</button>
+		))
+	}
+</div>

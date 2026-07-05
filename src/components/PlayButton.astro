@@ -1,0 +1,22 @@
+---
+interface Props {
+	size?: 'sm' | 'lg';
+	class?: string;
+}
+
+const { size = 'sm', class: className = '' } = Astro.props;
+const iconSize = size === 'lg' ? 14 : 12;
+const classes = ['play-button', 'btn', `btn-${size === 'lg' ? 'lg' : 'sm'}`, className].filter(Boolean).join(' ');
+---
+
+<button type="button" data-action="play" data-playing="false" class={classes} aria-pressed="false">
+	<svg class="icon-play" width={iconSize} height={iconSize} viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+		<path d="M2 1.5v9l8-4.5-8-4.5z" />
+	</svg>
+	<svg class="icon-pause" width={iconSize} height={iconSize} viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+		<rect x="2" y="1.5" width="3" height="9" />
+		<rect x="7" y="1.5" width="3" height="9" />
+	</svg>
+	<span class="icon-play-label">Play</span>
+	<span class="icon-pause-label">Pause</span>
+</button>

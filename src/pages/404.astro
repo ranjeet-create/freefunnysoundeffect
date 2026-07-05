@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page Not Found">
+	<div class="mx-auto max-w-[600px] px-6 py-24 flex flex-col items-center text-center gap-4">
+		<p class="font-mono text-caption-mono text-mute">404</p>
+		<h1 class="text-display-lg">This sound doesn't exist.</h1>
+		<p class="text-body-md text-body">
+			The page you're looking for isn't here. Try searching the library instead.
+		</p>
+		<div class="flex gap-3 flex-wrap justify-center mt-2">
+			<a href="/" class="btn btn-primary btn-lg">Go Home</a>
+			<a href="/search/" class="btn btn-secondary btn-lg">Search Sounds</a>
+		</div>
+	</div>
+</Layout>
