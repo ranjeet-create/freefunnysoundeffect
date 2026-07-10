@@ -25,10 +25,19 @@ const resolved = await Promise.all(
 				</p>
 			</div>
 			<div class="flex flex-col gap-2 items-end">
-				<button type="button" data-action="share-board" class="btn btn-secondary btn-sm">Share my board</button>
+				<div class="flex gap-2">
+					<button type="button" data-action="upload-sound" class="btn btn-secondary btn-sm">Upload a sound</button>
+					<button type="button" data-action="share-board" class="btn btn-secondary btn-sm">Share my board</button>
+				</div>
+				<input type="file" accept="audio/*" data-upload-input hidden />
+				<p data-upload-error hidden class="text-body-sm text-error max-w-xs text-right"></p>
 				<ShareLinkBox />
 			</div>
 		</div>
+
+		<p class="text-caption text-mute -mt-2">
+			Uploaded sounds stay in this browser only — they won't appear if you share your board.
+		</p>
 
 		<div
 			data-shared-board-banner

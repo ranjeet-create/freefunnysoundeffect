@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Submit a Sound"
+	description="Submit an original or rights-cleared sound effect to the public library. Submissions are reviewed before publishing."
+>
+	<div class="mx-auto max-w-[640px] px-6 py-16 flex flex-col gap-8">
+		<div class="flex flex-col gap-3">
+			<h1 class="text-display-lg">Submit to the public library</h1>
+			<p class="text-body-md text-body">
+				Share a sound effect with everyone who visits this site. Submissions are reviewed before
+				they go live — see the
+				<a href="/submit-guidelines/" class="link-inline">submission guidelines</a> for details.
+			</p>
+		</div>
+
+		<form data-submit-form class="flex flex-col gap-5" novalidate>
+			<div class="flex flex-col gap-2">
+				<label for="submit-title" class="text-body-sm-strong text-ink">Title</label>
+				<input id="submit-title" name="title" type="text" required maxlength="120" class="form-input" />
+			</div>
+
+			<div class="flex flex-col gap-2">
+				<label for="submit-description" class="text-body-sm-strong text-ink">Description</label>
+				<textarea
+					id="submit-description"
+					name="description"
+					required
+					maxlength="500"
+					rows="3"
+					class="form-textarea"
+				></textarea>
+			</div>
+
+			<div class="flex flex-col gap-2">
+				<label for="submit-tags" class="text-body-sm-strong text-ink">Tags</label>
+				<input id="submit-tags" name="tags" type="text" placeholder="comedy, boing, cartoon" class="form-input" />
+				<p class="text-caption text-mute">Comma-separated.</p>
+			</div>
+
+			<div class="flex flex-col gap-2">
+				<label for="submit-file" class="text-body-sm-strong text-ink">Audio file (.wav or .mp3, max 10MB)</label>
+				<input
+					id="submit-file"
+					name="file"
+					type="file"
+					accept=".wav,.mp3,audio/wav,audio/x-wav,audio/mpeg"
+					required
+					class="form-input"
+				/>
+			</div>
+
+			<div class="form-checkbox-row">
+				<input id="submit-rights" name="rightsConfirmed" type="checkbox" required class="form-checkbox" />
+				<label for="submit-rights" class="text-body-sm text-body">
+					I own the rights to this audio, or it's original/public domain, and I have permission to
+					share it publicly on this site.
+				</label>
+			</div>
+
+			<p data-submit-error hidden class="text-body-sm text-error"></p>
+			<p data-submit-success hidden class="text-body-sm text-success"></p>
+
+			<button type="submit" data-submit-button class="btn btn-primary btn-lg self-start" disabled>
+				Submit for review
+			</button>
+		</form>
+	</div>
+
+	<script>
+		import '../scripts/submit-page';
+	</script>
+</Layout>

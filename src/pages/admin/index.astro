@@ -1,0 +1,102 @@
+---
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import { isAuthenticated } from '../../lib/admin-auth';
+import { listSubmissions } from '../../lib/submissions-store';
+import categoriesData from '../../content/categories.json';
+
+if (!isAuthenticated(Astro.cookies, import.meta.env.ADMIN_SESSION_SECRET)) {
+	return Astro.redirect('/admin/login/');
+}
+
+const pending = await listSubmissions('pending');
+const approved = await listSubmissions('approved');
+---
+
+<Layout title="Admin — Submission Review" description="Review, approve, reject, and publish public sound submissions.">
+	<div class="mx-auto max-w-[1000px] px-6 py-12 flex flex-col gap-10">
+		<div class="flex items-center justify-between gap-4 flex-wrap">
+			<h1 class="text-display-lg">Submission review</h1>
+			<form method="POST" action="/api/admin/logout">
+				<button type="submit" class="btn btn-secondary btn-sm">Log out</button>
+			</form>
+		</div>
+
+		<div class="flex flex-col gap-4">
+			<h2 class="text-display-sm">Pending ({pending.length})</h2>
+			{pending.length === 0 && <p class="text-body-md text-body">No pending submissions.</p>}
+			<div class="flex flex-col gap-4">
+				{
+					pending.map((submission) => (
+						<div
+							class="sound-card bg-canvas rounded-md p-4 flex flex-col gap-3"
+							data-submission-card
+							data-submission-id={submission.id}
+						>
+							<div class="flex items-start justify-between gap-4 flex-wrap">
+								<div class="flex flex-col gap-1 min-w-0">
+									<span class="text-body-md-strong text-ink">{submission.title}</span>
+									<span class="text-body-sm text-body">{submission.description}</span>
+									<span class="text-caption text-mute">
+										Tags: {submission.tags.join(', ') || '—'} · {submission.format.toUpperCase()} ·{' '}
+										{(submission.fileSizeBytes / 1024).toFixed(1)} KB
+										{submission.durationSeconds != null && ` · ${submission.durationSeconds.toFixed(1)}s`}
+									</span>
+									<span class="text-caption text-mute">
+										Submitted {new Date(submission.submittedAt).toLocaleString()} from {submission.submitterIp}
+									</span>
+								</div>
+								<audio controls src={`/api/admin/submissions/${submission.id}/audio`} />
+							</div>
+							<div class="flex items-center gap-2 flex-wrap">
+								<select class="form-input form-input-sm w-auto" data-category-select>
+									{categoriesData.map((category) => (
+										<option value={category.id}>{category.title}</option>
+									))}
+								</select>
+								<button type="button" class="btn btn-primary btn-sm" data-action="approve">
+									Approve
+								</button>
+								<button type="button" class="btn btn-secondary btn-sm text-error" data-action="reject">
+									Reject
+								</button>
+							</div>
+							<p data-submission-error hidden class="text-body-sm text-error" />
+						</div>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="flex flex-col gap-4">
+			<div class="flex items-center justify-between gap-4 flex-wrap">
+				<h2 class="text-display-sm">Approved, not yet published ({approved.length})</h2>
+				<button type="button" data-action="publish" class="btn btn-primary btn-lg" disabled={approved.length === 0}>
+					Publish now ({approved.length})
+				</button>
+			</div>
+			<p class="text-body-sm text-body">
+				Publishing is manual. Approving a submission above does <strong>not</strong> make it live —
+				clicking "Publish now" commits every approved-but-unpublished item to the site's
+				repository, which triggers a real Netlify deploy.
+			</p>
+			{approved.length === 0 && <p class="text-body-md text-body">Nothing waiting to publish.</p>}
+			<ul class="flex flex-col gap-2">
+				{
+					approved.map((submission) => (
+						<li class="text-body-sm text-body">
+							{submission.title} — category: {submission.category} — approved{' '}
+							{submission.approvedAt ? new Date(submission.approvedAt).toLocaleString() : ''}
+						</li>
+					))
+				}
+			</ul>
+			<p data-publish-result hidden class="text-body-sm" />
+		</div>
+	</div>
+
+	<script>
+		import '../../scripts/admin-page';
+	</script>
+</Layout>

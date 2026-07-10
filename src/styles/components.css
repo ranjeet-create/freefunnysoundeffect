@@ -1,6 +1,10 @@
 /* Small, atomic, genuinely-repeated primitives. Structural sections (hero, cards, bands) are
    Astro components composed from utilities directly, not CSS classes — see the plan notes. */
 @layer components {
+	.sound-card {
+		box-shadow: var(--shadow-elevation-3);
+	}
+
 	.btn {
 		display: inline-flex;
 		align-items: center;
@@ -86,6 +90,38 @@
 		height: 48px;
 		font-size: var(--text-body-md);
 		line-height: var(--text-body-md--line-height);
+	}
+
+	.form-textarea {
+		display: block;
+		width: 100%;
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		border: 1px solid var(--color-hairline);
+		border-radius: var(--radius-sm);
+		font-size: var(--text-body-sm);
+		line-height: var(--text-body-sm--line-height);
+		letter-spacing: var(--text-body-sm--letter-spacing);
+		padding: --spacing(3);
+		resize: vertical;
+	}
+	.form-textarea:focus-visible {
+		outline: 2px solid var(--color-link);
+		outline-offset: -1px;
+	}
+
+	.form-checkbox-row {
+		display: flex;
+		align-items: flex-start;
+		gap: --spacing(2);
+	}
+
+	.form-checkbox {
+		accent-color: var(--color-primary);
+		width: 18px;
+		height: 18px;
+		margin-top: 2px;
+		flex-shrink: 0;
 	}
 
 	.tab-ghost {
