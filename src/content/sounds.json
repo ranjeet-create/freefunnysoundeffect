@@ -112,7 +112,7 @@
 			"meme",
 			"vine"
 		],
-		"durationSeconds": 1.0,
+		"durationSeconds": 1,
 		"format": "wav",
 		"fileSizeBytes": 88244,
 		"audioUrl": "/sounds/meme-vine-boom.wav",
@@ -304,6 +304,7 @@
 		"attribution": "\"TaDa!.wav\" by jimhancock (https://freesound.org/people/jimhancock/sounds/376318/), CC0, downloaded 2026-07-05"
 	},
 	{
+<<<<<<< HEAD
 		"id": "animal-cow-moo",
 		"title": "Cow Moo",
 		"description": "A single short cow moo.",
@@ -1247,5 +1248,39 @@
 		"featured": false,
 		"isPlaceholder": false,
 		"attribution": "\"Surprised - Wowahh\" by Sadiquecat (https://freesound.org/people/Sadiquecat/sounds/801213/), CC0, downloaded 2026-07-14"
+=======
+		"id": "test-sound-a04de117",
+		"title": "test sound",
+		"description": "my sound",
+		"category": "cartoon",
+		"tags": [
+			"animal"
+		],
+		"durationSeconds": 1.153741,
+		"format": "mp3",
+		"fileSizeBytes": 25463,
+		"audioUrl": "/sounds/test-sound-a04de117.mp3",
+		"license": "original",
+		"dateAdded": "2026-07-14",
+		"featured": false,
+		"isPlaceholder": false
+	},
+	{
+		"id": "dog-7649e96a",
+		"title": "dog",
+		"description": "so",
+		"category": "cartoon",
+		"tags": [
+			"animal"
+		],
+		"durationSeconds": 1.153741,
+		"format": "mp3",
+		"fileSizeBytes": 25463,
+		"audioUrl": "/sounds/dog-7649e96a.mp3",
+		"license": "original",
+		"dateAdded": "2026-07-14",
+		"featured": false,
+		"isPlaceholder": false
+>>>>>>> 98afcc55587a882bc963fc86f41c89fce4a4749b
 	}
 ]
